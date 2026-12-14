@@ -9,6 +9,8 @@ If you need support for other Angular version, see _Breaking Changes_ below.
 
 ## Breaking Changes
 
+-   Version 22.x.x is the official release for Angular 22. It also lists Angular 21 as a peer, but a library built with Angular 22 is only guaranteed to work on Angular 22+. Zone-based change detection is still required (same as 21.x.x).
+-   Version 21.x.x requires zone-based change detection. Angular 21 apps are zoneless by default, so you must add `provideZoneChangeDetection()` to your app providers (see _How to Use_, step 4). In zoneless apps the picker throws an error on creation in dev mode, and logs a console warning in production.
 -   Version 20.x.x is the official release for Angular 20 and it also supports Angular 19.
 -   Version 19.x.x >= no longer supports ng 18. If you need ng 18 support, stick with version 18.x.x.
 -   Version 18.x.x >= no longer supports ng 17. If you need ng 17 support, stick with version 17.x.x.
@@ -47,7 +49,26 @@ This picker is responsive design, so feel free to try it in your desktops, table
     export class MyTestAppModule {}
     ```
 
-4.  Connecting a picker to an input and a trigger.
+4.  Enable zone-based change detection. The picker does not support zoneless apps yet.
+    Keep `zone.js` in your polyfills and add `provideZoneChangeDetection()` to your app providers:
+
+    ```typescript
+    import { provideZoneChangeDetection } from '@angular/core';
+
+    bootstrapApplication(AppComponent, {
+        providers: [provideZoneChangeDetection()],
+    });
+    ```
+
+    For NgModule apps, pass it when bootstrapping:
+
+    ```typescript
+    platformBrowser().bootstrapModule(AppModule, {
+        applicationProviders: [provideZoneChangeDetection()],
+    });
+    ```
+
+5.  Connecting a picker to an input and a trigger.
     ```html
     <input [owlDateTime]="dt1" [owlDateTimeTrigger]="dt1" placeholder="Date Time" /> <owl-date-time #dt1></owl-date-time>
     ```

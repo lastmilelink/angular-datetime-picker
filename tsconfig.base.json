@@ -1,8 +1,8 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./",
     "outDir": "./dist/out-tsc",
+    "strict": false,
     "esModuleInterop": true,
     "sourceMap": true,
     "declaration": false,
@@ -18,10 +18,10 @@
     ],
     "paths": {
       "picker": [
-        "dist/picker"
+        "./dist/picker"
       ],
       "picker/*": [
-        "dist/picker/*"
+        "./dist/picker/*"
       ]
     }
   }

@@ -2,7 +2,7 @@
  * timer.component.spec
  */
 
-import { EventEmitter } from '@angular/core';
+import { EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import {
     ComponentFixture,
     fakeAsync,
@@ -369,6 +369,7 @@ describe('OwlTimerComponent', () => {
 });
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <owl-date-time-timer

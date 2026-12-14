@@ -20,7 +20,7 @@ pool:
   vmImage: 'ubuntu-latest'
 
 variables:
-  nodeVersion: '20.x'
+  nodeVersion: '24.x'
   npmVersion: '10.x'
   npmOrg: 'softint'
   # These will be set dynamically based on build type
@@ -85,7 +85,7 @@ stages:
         publishLocation: 'Container'
 
 - stage: Publish
-  displayName: 'Publish to NPM'
+  displayName: 'Publish to GitHub Packages'
   dependsOn: Build
   condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
   jobs:
@@ -168,24 +168,24 @@ stages:
         customEndpoint: ''
     
     - task: Npm@1
-      displayName: 'Publish to NPM'
+      displayName: 'Publish to GitHub Packages'
       inputs:
         command: 'custom'
-        customCommand: 'publish --tag $(npmTag) --access public --registry https://registry.npmjs.org/'
+        customCommand: 'publish --tag $(npmTag)'
         workingDir: 'dist/picker'
       env:
-        NPM_TOKEN: $(NPM_TOKEN)
+        GITHUB_TOKEN: $(GITHUB_TOKEN)
     
     - task: PowerShell@2
       displayName: 'Log published package info'
       inputs:
         targetType: 'inline'
         script: |
-          Write-Host "Published package: @rifansi/angular-datetime-picker@$(packageVersion)"
+          Write-Host "Published package: @lastmilelink/angular-datetime-picker@$(packageVersion)"
           Write-Host "NPM tag: $(npmTag)"
           if ("$(Build.SourceBranch)" -like "refs/tags/*") {
             Write-Host "This is a stable release"
           } else {
             Write-Host "This is a development build"
-            Write-Host "Install with: npm install @rifansi/angular-datetime-picker@$(packageVersion)"
+            Write-Host "Install with: npm install @lastmilelink/angular-datetime-picker@$(packageVersion)"
           }
