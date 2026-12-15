@@ -7,7 +7,7 @@ import {
     inject,
     TestBed
 } from '@angular/core/testing';
-import { Component, NgZone } from '@angular/core';
+import { Component, NgZone, ChangeDetectionStrategy } from '@angular/core';
 import {
     MockNgZone,
     dispatchFakeEvent,
@@ -524,6 +524,7 @@ describe('OwlCalendarComponent', () => {
 });
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <owl-date-time-calendar
@@ -543,6 +544,7 @@ class StandardCalendarComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <owl-date-time-calendar [selectMode]="selectMode"
@@ -560,6 +562,7 @@ class CalendarWithMinMaxComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <owl-date-time-calendar [selectMode]="selectMode"
@@ -575,6 +578,7 @@ class CalendarWithCalendarWeeks {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <owl-date-time-calendar [(selected)]="selected"

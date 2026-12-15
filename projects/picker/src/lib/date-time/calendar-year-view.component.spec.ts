@@ -6,7 +6,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OwlDateTimeIntl } from './date-time-picker-intl.service';
 import { OwlNativeDateTimeModule } from './adapter/native-date-time.module';
 import { OwlDateTimeModule } from './date-time.module';
-import { Component, DebugElement } from '@angular/core';
+import { Component, DebugElement, ChangeDetectionStrategy } from '@angular/core';
 import { OwlYearViewComponent } from './calendar-year-view.component';
 import { By } from '@angular/platform-browser';
 import { dispatchMouseEvent, dispatchKeyboardEvent } from '../../test-helpers';
@@ -348,6 +348,7 @@ describe('OwlYearViewComponent', () => {
 });
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <owl-date-time-year-view
@@ -366,6 +367,7 @@ class StandardYearViewComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <owl-date-time-year-view

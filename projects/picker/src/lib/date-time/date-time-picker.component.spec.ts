@@ -12,10 +12,13 @@ import {
 } from '@angular/core/testing';
 import {
     Component,
+    EnvironmentProviders,
     FactoryProvider,
+    provideZonelessChangeDetection,
     Type,
     ValueProvider,
-    ViewChild
+    ViewChild,
+    ChangeDetectionStrategy,
 } from '@angular/core';
 import { OwlDateTimeInputDirective } from './date-time-picker-input.directive';
 import { UntypedFormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -57,7 +60,7 @@ describe('OwlDateTimeComponent', () => {
     function createComponent(
         component: Type<any>,
         imports: Type<any>[] = [],
-        providers: (FactoryProvider | ValueProvider)[] = [],
+        providers: (FactoryProvider | ValueProvider | EnvironmentProviders)[] = [],
         entryComponents: Type<any>[] = []
     ): ComponentFixture<any> {
         TestBed.configureTestingModule({
@@ -2384,9 +2387,22 @@ describe('OwlDateTimeComponent', () => {
             );
         });
     });
+
+    describe('with zoneless change detection', () => {
+        it('should throw when created', () => {
+            expect(() =>
+                createComponent(
+                    StandardDateTimePickerComponent,
+                    [OwlNativeDateTimeModule],
+                    [provideZonelessChangeDetection()]
+                )
+            ).toThrowError(/OwlDateTimePicker: Zone-based change detection is required.*/);
+        });
+    });
 });
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <input [owlDateTime]="dt" [value]="date">
@@ -2409,6 +2425,7 @@ class StandardDateTimePickerComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <input [owlDateTime]="dt" [selectMode]="selectMode" [values]="dates">
@@ -2429,6 +2446,7 @@ class RangeDateTimePickerComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <input [owlDateTime]="dt">
@@ -2439,6 +2457,7 @@ class RangeDateTimePickerComponent {
 class MultiInputDateTimePickerComponent { }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <owl-date-time #dt></owl-date-time>
@@ -2450,6 +2469,7 @@ class NoInputDateTimePickerComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <input [owlDateTime]="dt" [value]="date">
@@ -2464,6 +2484,7 @@ class DateTimePickerWithStartAtComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <input [owlDateTime]="dt" [value]="date">
@@ -2484,6 +2505,7 @@ class DateTimePickerWithStartViewComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <input [(ngModel)]="moment" [selectMode]="selectMode" [owlDateTime]="dt">
@@ -2500,6 +2522,7 @@ class DateTimePickerWithNgModelComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <input [formControl]="formControl"
@@ -2519,6 +2542,7 @@ class DateTimePickerWithFormControlComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <input [owlDateTime]="dt">
@@ -2534,6 +2558,7 @@ class DateTimePickerWithTriggerComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <input [(ngModel)]="date" [min]="min" [max]="max"
@@ -2556,6 +2581,7 @@ class DateTimePickerWithMinAndMaxValidationComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <input [(ngModel)]="date"
@@ -2577,6 +2603,7 @@ class DateTimePickerWithFilterValidationComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
         <input [owlDateTime]="dt"
@@ -2606,6 +2633,7 @@ class DateTimePickerWithChangeAndInputEventsComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
     <input [owlDateTime]="dt" [(ngModel)]="value" [min]="min" [max]="max">
@@ -2624,6 +2652,7 @@ class DateTimePickerWithISOStringsComponent {
 }
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
     template: `
     <input [(ngModel)]="selected" [owlDateTime]="dt">

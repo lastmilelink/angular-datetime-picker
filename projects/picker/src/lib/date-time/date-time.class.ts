@@ -1,7 +1,7 @@
 /**
  * date-time.class
  */
-import {EventEmitter, Inject, Input, Optional, Directive} from '@angular/core';
+import {EventEmitter, Inject, Input, Optional, Directive, inject, isDevMode, NgZone} from '@angular/core';
 import {
     coerceBooleanProperty,
     coerceNumberProperty
@@ -257,6 +257,20 @@ export abstract class OwlDateTime<T> {
                 `modules at your application root: OwlNativeDateTimeModule, OwlMomentDateTimeModule, or provide a ` +
                 `custom implementation.`
             );
+        }
+
+        // Zoneless apps provide NoopNgZone, which does not extend NgZone and never emits onStable.
+        if (!(inject(NgZone) instanceof NgZone)) {
+            const zonelessMessage =
+                `OwlDateTimePicker: Zone-based change detection is required. The picker does not support zoneless ` +
+                `apps yet. Add provideZoneChangeDetection() to your application providers and make sure zone.js ` +
+                `is loaded in your polyfills.`;
+
+            // Fail loudly while developing, but don't take down a production page over it.
+            if (isDevMode()) {
+                throw Error(zonelessMessage);
+            }
+            console.warn(zonelessMessage);
         }
 
         this._id = `owl-dt-picker-${nextUniqueId++}`;

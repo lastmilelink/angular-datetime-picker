@@ -13,6 +13,7 @@ import {
     OnInit,
     Optional,
     ViewChild,
+    ChangeDetectionStrategy,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import {
@@ -45,6 +46,7 @@ const zoomFadeInFrom = {
 };
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'owl-dialog-container',
     templateUrl: './dialog-container.component.html',
     standalone: false,
